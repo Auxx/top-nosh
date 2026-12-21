@@ -1,6 +1,17 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SectionHeaderComponent } from './section-header.component';
+
+@Component({
+  imports: [ SectionHeaderComponent ],
+  template: `
+    <ui-section-header title="Ingredients" icon="restaurant">
+      <button uiSectionHeaderAction>Reset</button>
+    </ui-section-header>
+  `
+})
+class TestHostComponent {}
 
 describe('SectionHeaderComponent', () => {
   let component: SectionHeaderComponent;
@@ -8,7 +19,7 @@ describe('SectionHeaderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ SectionHeaderComponent ]
+      imports: [ SectionHeaderComponent, TestHostComponent ]
     })
       .compileComponents();
 
@@ -43,5 +54,22 @@ describe('SectionHeaderComponent', () => {
     await fixture.whenStable();
 
     expect(fixture.nativeElement.querySelector('.description').textContent.trim()).toBe('Desc');
+  });
+
+  it('projects content marked with uiSectionHeaderAction into the actions slot', () => {
+    const hostFixture = TestBed.createComponent(TestHostComponent);
+    hostFixture.detectChanges();
+
+    const action = hostFixture.nativeElement.querySelector('button[uiSectionHeaderAction]');
+    expect(action).not.toBeNull();
+    expect(action.closest('.actions')).not.toBeNull();
+  });
+
+  it('renders an empty actions slot when no action is projected', () => {
+    fixture.detectChanges();
+
+    const actions = fixture.nativeElement.querySelector('.actions');
+    expect(actions).not.toBeNull();
+    expect(actions.children).toHaveLength(0);
   });
 });

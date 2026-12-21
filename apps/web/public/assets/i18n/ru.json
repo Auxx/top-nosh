@@ -180,7 +180,9 @@
       "servingsMessage": "На {count, plural, =1 {# порцию} =2 {# порции} =3 {# порции} =4 {# порции} other {# порций}}",
       "empty": "Ингредиенты для данного рецепта не указаны.",
       "stage": "Этап {{ index }}",
-      "addToShoppingList": "Добавить в список покупок"
+      "addToShoppingList": "Добавить в список покупок",
+      "reset": "Сбросить",
+      "resetAriaLabel": "Сбросить отметки ингредиентов"
     },
     "RecipeFormComponent": {
       "infoTitle": "Информация о рецепте",

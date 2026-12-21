@@ -7,10 +7,24 @@
   @let allIngredientsList = allIngredients();
   @let isSelectable = selectable();
   @let showItemMenu = showMenu();
+  @let showResetButton = isSelectable && allIngredientsList.length > 0;
 
   <ui-section-header [title]="t('title')"
                      icon="shopping_basket"
-                     [description]="servingsMessage"/>
+                     [description]="servingsMessage">
+    @if (showResetButton) {
+      <button matIconButton
+              uiSectionHeaderAction
+              type="button"
+              [disabled]="!hasCheckedIngredients()"
+              [matTooltip]="t('reset')"
+              [attr.aria-label]="t('resetAriaLabel')"
+              data-testid="reset-ingredients-btn"
+              (click)="resetCheckedIngredients()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    }
+  </ui-section-header>
 
   <div class="contents">
     @if (allIngredientsList.length === 0) {
@@ -74,7 +88,8 @@
   </mat-menu>
 
   <ng-template #selectableItem let-ingredient="ingredient">
-    <mat-checkbox>
+    <mat-checkbox [checked]="isChecked(ingredient)"
+                  (change)="onToggleIngredient(ingredient, $event.checked)">
       <span class="quantity">
         {{ ingredient.quantity | scaleQuantity:baseServings:currentServings | unit:ingredient.unit }}
       </span>
