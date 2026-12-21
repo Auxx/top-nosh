@@ -7,23 +7,29 @@
   {{ title() }}
 </ng-template>
 
-@switch (level()) {
-  @case (3) {
-    <h3>
-      <ng-container [ngTemplateOutlet]="content"/>
-    </h3>
+<div class="header-row">
+  @switch (level()) {
+    @case (3) {
+      <h3>
+        <ng-container [ngTemplateOutlet]="content"/>
+      </h3>
+    }
+    @case (4) {
+      <h4>
+        <ng-container [ngTemplateOutlet]="content"/>
+      </h4>
+    }
+    @default {
+      <h2>
+        <ng-container [ngTemplateOutlet]="content"/>
+      </h2>
+    }
   }
-  @case (4) {
-    <h4>
-      <ng-container [ngTemplateOutlet]="content"/>
-    </h4>
-  }
-  @default {
-    <h2>
-      <ng-container [ngTemplateOutlet]="content"/>
-    </h2>
-  }
-}
+
+  <div class="actions">
+    <ng-content select="[uiSectionHeaderAction]"/>
+  </div>
+</div>
 
 @if (description(); as d) {
   <div class="description">

@@ -35,3 +35,18 @@ export const Level3: Story = {
     level: 3
   }
 };
+
+export const WithAction: Story = {
+  args: {
+    title: 'Ingredients',
+    icon: 'restaurant',
+    description: 'Everything you need for this recipe.'
+  },
+  render: args => ({
+    props: args,
+    template: `
+      <ui-section-header ${argsToTemplate(args)}>
+        <button uiSectionHeaderAction>Reset</button>
+      </ui-section-header>`
+  })
+};

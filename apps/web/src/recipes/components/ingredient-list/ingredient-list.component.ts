@@ -47,6 +47,10 @@ export class IngredientListComponent {
 
   readonly selectedIngredient = signal<IngredientDetails | null>(null);
 
+  readonly checkedIngredients = signal<ReadonlySet<string>>(new Set());
+
+  readonly hasCheckedIngredients = computed(() => this.checkedIngredients().size > 0);
+
   readonly allIngredients = computed(() => {
     const recipe = this.recipe();
 
@@ -71,6 +75,34 @@ export class IngredientListComponent {
 
     return result;
   });
+
+  readonly ingredientKey = (ingredient: IngredientDetails): string =>
+    ingredient.id || `${ingredient.stageId}:${ingredient.order}:${ingredient.name}:${ingredient.unit}`;
+
+  readonly isChecked = (ingredient: IngredientDetails): boolean =>
+    this.checkedIngredients().has(this.ingredientKey(ingredient));
+
+  readonly onToggleIngredient = (ingredient: IngredientDetails, checked: boolean): void => {
+    const key = this.ingredientKey(ingredient);
+
+    this.checkedIngredients.update(keys => {
+      if (keys.has(key) === checked) {
+        return keys;
+      }
+
+      const next = new Set(keys);
+
+      if (checked) {
+        next.add(key);
+      } else {
+        next.delete(key);
+      }
+
+      return next;
+    });
+  };
+
+  readonly resetCheckedIngredients = (): void => this.checkedIngredients.set(new Set());
 
   readonly onAddToShoppingList = (ingredient: IngredientDetails) => this.selectedIngredient.set(ingredient);
 }

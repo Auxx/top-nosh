@@ -153,7 +153,8 @@ Everything exported from `src/index.ts`:
   class is replaced by `uiPageHeaderAction`.
 - `SectionHeaderComponent`: `<ui-section-header>`; inputs: `level` (`2 | 3 | 4`,
   default `2`; renders `h2`/`h3`/`h4`); the description element is omitted when
-  no description is given
+  no description is given; content projected with the `uiSectionHeaderAction`
+  attribute is rendered in a right-aligned actions slot on the title row
 - `MenuBarComponent`: `<ui-menu-bar>`; inputs: `title`, `items` (`MenuItem[]`:
   `url`, `label`, `icon?`; labels are already translated)
 
